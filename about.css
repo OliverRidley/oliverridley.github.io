@@ -392,8 +392,6 @@ body {
 
 /* =========================================================
    INFORMATION GRID
-   CASTING PROFILE | RESUME
-   TRAINING        | CV
    ========================================================= */
 
 .bottom-grid {
@@ -409,31 +407,35 @@ body {
     display: grid;
 
     grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    grid-template-rows:
-        auto
-        auto;
+        1.15fr
+        .85fr;
 
     gap: 30px;
 
-    align-items: stretch;
+    align-items: start;
 
 }
 
 
-/* =========================================================
-   ALL FOUR GRID CARDS
-   ========================================================= */
+.left-column {
+
+    display: grid;
+
+    gap: 30px;
+
+}
+
+
+.right-column {
+
+    display: grid;
+
+    gap: 30px;
+
+}
+
 
 .info-card {
-
-    width: 100%;
-
-    min-width: 0;
-
-    box-sizing: border-box;
 
     padding: 40px;
 
@@ -442,7 +444,7 @@ body {
 
     border:
         1px solid
-        rgba(255,79,168,.35);
+        rgba(255,79,168,.15);
 
     border-radius: 25px;
 
@@ -454,28 +456,20 @@ body {
 }
 
 
-/* =========================================================
-   ALL FOUR CARDS — HOVER
-   ========================================================= */
-
 .info-card:hover {
 
     transform:
         translateY(-5px);
 
     border-color:
-        rgba(255,79,168,.75);
+        rgba(255,79,168,.5);
 
     box-shadow:
         0 20px 60px
-        rgba(255,79,168,.15);
+        rgba(255,79,168,.10);
 
 }
 
-
-/* =========================================================
-   CARD HEADINGS
-   ========================================================= */
 
 .info-card h2 {
 
@@ -504,15 +498,18 @@ body {
 
 .detail-row {
 
-    display: grid;
+    display:
+        grid;
 
     grid-template-columns:
         150px
-        minmax(0, 1fr);
+        1fr;
 
-    gap: 20px;
+    gap:
+        20px;
 
-    padding: 17px 0;
+    padding:
+        17px 0;
 
     border-bottom:
         1px solid
@@ -619,47 +616,24 @@ body {
 
 
 /* =========================================================
-   RESUME CARD
+   RESUME
    ========================================================= */
 
 .resume-card {
 
-    width:
-        100%;
-
-    min-width:
-        0;
-
-    box-sizing:
-        border-box;
-
-    text-align:
-        center;
+    height:
+        fit-content;
 
 }
 
-
-/* =========================================================
-   RESUME CONTENT
-   ========================================================= */
 
 .resume-box {
 
-    width:
-        100%;
-
-    margin:
-        0;
-
     text-align:
         center;
 
 }
 
-
-/* =========================================================
-   RESUME VIEWER
-   ========================================================= */
 
 .resume-viewer {
 
@@ -677,22 +651,15 @@ body {
 
     border:
         1px solid
-        rgba(255,79,168,.35);
+        rgba(255,79,168,.18);
 
     background:
         #090909;
 
-    box-sizing:
-        border-box;
-
-    box-shadow:
-        0 0 25px
-        rgba(255,79,168,.06);
-
 }
 
 
-.resume-viewer img {
+.resume-viewer iframe {
 
     width:
         100%;
@@ -700,37 +667,16 @@ body {
     height:
         100%;
 
+    border:
+        none;
+
     display:
         block;
-
-    object-fit:
-        contain;
-
-    cursor:
-        pointer;
-
-    transition:
-        transform .4s ease,
-        opacity .4s ease;
-
-}
-
-
-.resume-viewer img:hover {
-
-    transform:
-        scale(1.02);
-
-    opacity:
-        .9;
 
 }
 
 
 .resume-box p {
-
-    margin:
-        20px 0 0;
 
     color:
         #999999;
@@ -745,47 +691,33 @@ body {
 
 
 /* =========================================================
-   CV CARD
+   CV
    ========================================================= */
 
 .cv-card {
-
-    width:
-        100%;
-
-    min-width:
-        0;
-
-    box-sizing:
-        border-box;
 
     text-align:
         center;
 
 }
 
-
-/* =========================================================
-   CV CONTENT
-   ========================================================= */
 
 .cv-box {
 
     width:
         100%;
 
-    margin:
-        0;
+    display:
+        flex;
 
-    text-align:
+    justify-content:
         center;
+
+    margin-bottom:
+        25px;
 
 }
 
-
-/* =========================================================
-   CV VIEWER
-   ========================================================= */
 
 .cv-viewer {
 
@@ -803,22 +735,15 @@ body {
 
     border:
         1px solid
-        rgba(255,79,168,.35);
+        rgba(255,79,168,.18);
 
     background:
         #090909;
 
-    box-sizing:
-        border-box;
-
-    box-shadow:
-        0 0 25px
-        rgba(255,79,168,.06);
-
 }
 
 
-.cv-viewer img {
+.cv-viewer iframe {
 
     width:
         100%;
@@ -826,29 +751,11 @@ body {
     height:
         100%;
 
+    border:
+        none;
+
     display:
         block;
-
-    object-fit:
-        contain;
-
-    cursor:
-        pointer;
-
-    transition:
-        transform .4s ease,
-        opacity .4s ease;
-
-}
-
-
-.cv-viewer img:hover {
-
-    transform:
-        scale(1.02);
-
-    opacity:
-        .9;
 
 }
 
@@ -902,35 +809,46 @@ body {
 
 .journey-section {
 
-    width: 100%;
+    width:
+        100%;
 
-    padding: 140px 0 190px;
+    padding:
+        140px 0 190px;
 
-    position: relative;
+    position:
+        relative;
 
-    overflow: visible;
+    overflow:
+        visible;
 
 }
 
 
 .journey-section::before {
 
-    content: "";
+    content:
+        "";
 
-    position: absolute;
+    position:
+        absolute;
 
-    width: 850px;
+    width:
+        850px;
 
-    height: 850px;
+    height:
+        850px;
 
-    left: 50%;
+    left:
+        50%;
 
-    top: 50%;
+    top:
+        50%;
 
     transform:
         translate(-50%,-50%);
 
-    border-radius: 50%;
+    border-radius:
+        50%;
 
     background:
         radial-gradient(
@@ -939,9 +857,11 @@ body {
             transparent 70%
         );
 
-    filter: blur(110px);
+    filter:
+        blur(110px);
 
-    pointer-events: none;
+    pointer-events:
+        none;
 
 }
 
@@ -952,18 +872,23 @@ body {
 
 .journey-heading {
 
-    max-width: 1400px;
+    max-width:
+        1400px;
 
     margin:
         0 auto 110px;
 
-    padding: 0 40px;
+    padding:
+        0 40px;
 
-    box-sizing: border-box;
+    box-sizing:
+        border-box;
 
-    position: relative;
+    position:
+        relative;
 
-    z-index: 5;
+    z-index:
+        5;
 
 }
 
@@ -1075,10 +1000,6 @@ body {
 }
 
 
-/* =========================================================
-   GRID
-   ========================================================= */
-
 .journey-track {
 
     width:
@@ -1113,10 +1034,6 @@ body {
 }
 
 
-/* =========================================================
-   INDIVIDUAL SCHOOL
-   ========================================================= */
-
 .journey-school {
 
     width:
@@ -1145,10 +1062,6 @@ body {
 
 }
 
-
-/* =========================================================
-   DICE POSITIONS
-   ========================================================= */
 
 .journey-school:nth-child(1) {
 
@@ -1204,10 +1117,6 @@ body {
 
 }
 
-
-/* =========================================================
-   IMAGE
-   ========================================================= */
 
 .journey-school-image {
 
@@ -1274,10 +1183,6 @@ body {
 }
 
 
-/* =========================================================
-   IMAGE HOVER
-   ========================================================= */
-
 .journey-school:hover {
 
     z-index:
@@ -1317,11 +1222,6 @@ body {
 
 }
 
-
-/* =========================================================
-   HOVER INFORMATION BOX
-   HIDDEN UNTIL HOVER
-   ========================================================= */
 
 .journey-hover-box {
 
@@ -1392,10 +1292,6 @@ body {
 }
 
 
-/* =========================================================
-   SHOW BOX ON HOVER
-   ========================================================= */
-
 .journey-school:hover
 .journey-hover-box {
 
@@ -1412,10 +1308,6 @@ body {
 
 }
 
-
-/* =========================================================
-   CLICKED / ACTIVE BOX
-   ========================================================= */
 
 .journey-school.active
 .journey-hover-box {
@@ -1436,10 +1328,6 @@ body {
 
 }
 
-
-/* =========================================================
-   BOX LABEL
-   ========================================================= */
 
 .journey-hover-box span {
 
@@ -1468,10 +1356,6 @@ body {
 }
 
 
-/* =========================================================
-   BOX HEADING
-   ========================================================= */
-
 .journey-hover-box h3 {
 
     margin:
@@ -1495,10 +1379,6 @@ body {
 
 }
 
-
-/* =========================================================
-   BOX TEXT
-   ========================================================= */
 
 .journey-hover-box p {
 
@@ -1579,10 +1459,6 @@ body {
 }
 
 
-/* ======================================================
-   PURPLE BACKGROUND GLOW
-   ====================================================== */
-
 .page-contact-glow {
 
     position:
@@ -1625,10 +1501,6 @@ body {
 }
 
 
-/* ======================================================
-   HOVER GLOW
-   ====================================================== */
-
 .page-contact:hover {
 
     border-color:
@@ -1657,10 +1529,6 @@ body {
 }
 
 
-/* ======================================================
-   CONTENT
-   ====================================================== */
-
 .page-contact-content {
 
     position:
@@ -1672,10 +1540,6 @@ body {
 }
 
 
-/* ======================================================
-   LABEL
-   ====================================================== */
-
 .page-contact .section-label {
 
     color:
@@ -1686,10 +1550,6 @@ body {
 
 }
 
-
-/* ======================================================
-   HEADING
-   ====================================================== */
 
 .page-contact h2 {
 
@@ -1719,10 +1579,6 @@ body {
 }
 
 
-/* ======================================================
-   TEXT
-   ====================================================== */
-
 .page-contact-text {
 
     max-width:
@@ -1745,10 +1601,6 @@ body {
 
 }
 
-
-/* ======================================================
-   BUTTON
-   ====================================================== */
 
 .page-contact-button {
 
@@ -1803,10 +1655,6 @@ body {
 
 }
 
-
-/* ======================================================
-   SIDE WORDS
-   ====================================================== */
 
 .page-contact-side {
 
@@ -2208,10 +2056,6 @@ body {
     }
 
 
-    /* =====================================================
-       PDF / IMAGE VIEWERS — MOBILE
-       ===================================================== */
-
     .resume-viewer,
     .cv-viewer {
 
@@ -2305,10 +2149,6 @@ body {
     }
 
 
-    /* =====================================================
-       MOBILE JOURNEY — TAP TO OPEN / TAP AGAIN TO CLOSE
-       ===================================================== */
-
     .journey-school:hover {
 
         z-index:
@@ -2375,8 +2215,6 @@ body {
     }
 
 
-    /* Hide desktop hover effect on mobile */
-
     .journey-school:hover
     .journey-hover-box {
 
@@ -2396,8 +2234,6 @@ body {
 
     }
 
-
-    /* Show only when tapped */
 
     .journey-school.active
     .journey-hover-box {
@@ -2486,381 +2322,436 @@ body {
     }
 
 }
-/* =========================================================
-   FINAL FIVE-DICE DISPLAY FIX — REBUILT
-   EVERYTHING ABOVE THIS POINT REMAINS UNCHANGED.
-   ONLY THE FIVE-DICE JOURNEY DISPLAY IS OVERRIDDEN HERE.
-   ========================================================= */
+
 
 /* =========================================================
-   DESKTOP / LAPTOP — FIVE DICE FORMATION
+   FINAL JOURNEY DISPLAY FIX
+   DO NOT ALTER THE REST OF THE PAGE
    ========================================================= */
 
-@media (min-width: 851px) {
+
+/* =========================================================
+   LAPTOP / PC
+   KEEP THE ENTIRE FIVE-DICE FORMATION INSIDE THE VIEWPORT
+   ========================================================= */
+
+@media (min-width: 601px) {
 
     .journey-treadmill {
-        width: 100%;
-        padding: 20px clamp(15px, 3vw, 40px) 80px;
-        box-sizing: border-box;
-        overflow: visible;
+
+        width:
+            100%;
+
+        padding-left:
+            20px;
+
+        padding-right:
+            20px;
+
+        box-sizing:
+            border-box;
+
     }
+
 
     .journey-track {
-        width: min(1180px, 100%);
-        max-width: 100%;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-rows: auto auto auto;
-        column-gap: clamp(25px, 5vw, 90px);
-        row-gap: clamp(55px, 6vw, 90px);
-        justify-items: center;
-        align-items: start;
-        box-sizing: border-box;
+
+        width:
+            min(1450px, calc(100vw - 40px));
+
+        max-width:
+            100%;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        column-gap:
+            clamp(30px, 5vw, 95px);
+
+        row-gap:
+            clamp(120px, 10vw, 150px);
+
     }
 
-    .journey-school,
-    .journey-school:nth-child(1),
-    .journey-school:nth-child(2),
-    .journey-school:nth-child(3),
-    .journey-school:nth-child(4),
-    .journey-school:nth-child(5) {
-        width: min(230px, 100%);
-        min-width: 0;
-        position: relative;
+
+    .journey-school {
+
+        width:
+            min(230px, 100%);
+
     }
 
-    .journey-school:nth-child(1) {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .journey-school:nth-child(2) {
-        grid-column: 3;
-        grid-row: 1;
-    }
-
-    .journey-school:nth-child(3) {
-        grid-column: 2;
-        grid-row: 2;
-    }
-
-    .journey-school:nth-child(4) {
-        grid-column: 1;
-        grid-row: 3;
-    }
-
-    .journey-school:nth-child(5) {
-        grid-column: 3;
-        grid-row: 3;
-    }
 
     .journey-school-image {
-        width: clamp(160px, 16vw, 220px);
-        height: clamp(160px, 16vw, 220px);
-        flex-shrink: 0;
+
+        width:
+            clamp(180px, 16vw, 230px);
+
+        height:
+            clamp(180px, 16vw, 230px);
+
     }
 
-    /*
-       ALL FIVE INFORMATION BOXES OPEN BELOW THEIR IMAGE.
-       This deliberately includes PRAXIS and AMDA so the bottom
-       row never has to open upward into the image above it.
-    */
 
+    .journey-hover-box {
+
+        width:
+            min(600px, calc(100vw - 40px));
+
+        max-width:
+            calc(100vw - 40px);
+
+    }
+
+
+    /* LEFT-SIDE BOXES */
+
+    .journey-school:nth-child(1)
     .journey-hover-box,
-    .journey-school:nth-child(1) .journey-hover-box,
-    .journey-school:nth-child(2) .journey-hover-box,
-    .journey-school:nth-child(3) .journey-hover-box,
-    .journey-school:nth-child(4) .journey-hover-box,
-    .journey-school:nth-child(5) .journey-hover-box {
-        position: absolute;
-        top: calc(100% + 24px);
-        bottom: auto;
-        left: 50%;
-        right: auto;
-        width: min(520px, calc(100vw - 40px));
-        max-width: calc(100vw - 40px);
-        box-sizing: border-box;
-        transform: translateX(-50%) translateY(-15px) scale(.97);
-        transform-origin: top center;
-        z-index: 1000;
+
+    .journey-school:nth-child(4)
+    .journey-hover-box {
+
+        left:
+            0;
+
+        right:
+            auto;
+
+        transform:
+            translateX(0)
+            translateY(-20px)
+            scale(.96);
+
     }
 
-    .journey-school:hover .journey-hover-box {
-        transform: translateX(-50%) translateY(0) scale(1);
+
+    .journey-school:nth-child(1):hover
+    .journey-hover-box,
+
+    .journey-school:nth-child(4):hover
+    .journey-hover-box,
+
+    .journey-school:nth-child(1).active
+    .journey-hover-box,
+
+    .journey-school:nth-child(4).active
+    .journey-hover-box {
+
+        transform:
+            translateX(0)
+            translateY(0)
+            scale(1);
+
     }
 
-    /* Keep the outer grid stable when a box is opened. */
-    .journey-school:hover {
-        z-index: 100;
+
+    /* RIGHT-SIDE BOXES */
+
+    .journey-school:nth-child(2)
+    .journey-hover-box,
+
+    .journey-school:nth-child(5)
+    .journey-hover-box {
+
+        left:
+            auto;
+
+        right:
+            0;
+
+        transform:
+            translateX(0)
+            translateY(-20px)
+            scale(.96);
+
+    }
+
+
+    .journey-school:nth-child(2):hover
+    .journey-hover-box,
+
+    .journey-school:nth-child(5):hover
+    .journey-hover-box,
+
+    .journey-school:nth-child(2).active
+    .journey-hover-box,
+
+    .journey-school:nth-child(5).active
+    .journey-hover-box {
+
+        transform:
+            translateX(0)
+            translateY(0)
+            scale(1);
+
+    }
+
+
+    /* CENTRE BOX */
+
+    .journey-school:nth-child(3)
+    .journey-hover-box {
+
+        left:
+            50%;
+
+        right:
+            auto;
+
+        transform:
+            translateX(-50%)
+            translateY(-20px)
+            scale(.96);
+
+    }
+
+
+    .journey-school:nth-child(3):hover
+    .journey-hover-box,
+
+    .journey-school:nth-child(3).active
+    .journey-hover-box {
+
+        transform:
+            translateX(-50%)
+            translateY(0)
+            scale(1);
+
     }
 
 }
 
 
 /* =========================================================
-   NARROWER LAPTOPS — TIGHTEN EVERYTHING FURTHER
-   ========================================================= */
-
-@media (min-width: 851px) and (max-width: 1200px) {
-
-    .journey-track {
-        width: min(900px, calc(100vw - 40px));
-        column-gap: clamp(15px, 3vw, 45px);
-        row-gap: 65px;
-    }
-
-    .journey-school,
-    .journey-school:nth-child(1),
-    .journey-school:nth-child(2),
-    .journey-school:nth-child(3),
-    .journey-school:nth-child(4),
-    .journey-school:nth-child(5) {
-        width: 190px;
-    }
-
-    .journey-school-image {
-        width: 175px;
-        height: 175px;
-    }
-
-    .journey-hover-box,
-    .journey-school:nth-child(1) .journey-hover-box,
-    .journey-school:nth-child(2) .journey-hover-box,
-    .journey-school:nth-child(3) .journey-hover-box,
-    .journey-school:nth-child(4) .journey-hover-box,
-    .journey-school:nth-child(5) .journey-hover-box {
-        width: min(470px, calc(100vw - 30px));
-        max-width: calc(100vw - 30px);
-        padding: 30px 32px;
-    }
-
-}
-
-
-/* =========================================================
-   MOBILE — ONE IMAGE PER ROW
-   THE ACTIVE BOX LIVES IN NORMAL DOCUMENT FLOW.
-   ========================================================= */
-
-@media (max-width: 850px) {
-
-    .journey-section {
-        overflow: visible;
-    }
-
-    .journey-treadmill {
-        width: 100%;
-        padding: 20px 12px 80px;
-        box-sizing: border-box;
-        overflow: visible;
-    }
-
-    .journey-track {
-        width: 100%;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 80px;
-        box-sizing: border-box;
-    }
-
-    .journey-school,
-    .journey-school:nth-child(1),
-    .journey-school:nth-child(2),
-    .journey-school:nth-child(3),
-    .journey-school:nth-child(4),
-    .journey-school:nth-child(5) {
-        width: min(220px, 100%);
-        min-width: 0;
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        z-index: 5;
-    }
-
-    .journey-school-image {
-        width: min(200px, 82vw);
-        height: min(200px, 82vw);
-        flex-shrink: 0;
-    }
-
-    /* No desktop hover behaviour on touch devices. */
-
-    .journey-school:hover {
-        z-index: 5;
-    }
-
-    .journey-school:hover .journey-school-image {
-        transform: none;
-        border-color: rgba(255,79,168,.25);
-        box-shadow: none;
-    }
-
-    .journey-school:hover .journey-school-image img {
-        transform: none;
-        filter: none;
-    }
-
-    /*
-       IMPORTANT:
-       The box is NOT fixed and NOT absolutely positioned on mobile.
-       When active it becomes part of the school's normal layout, so
-       it physically pushes the next image downward instead of sitting
-       underneath it.
-    */
-
-    .journey-hover-box,
-    .journey-school:nth-child(1) .journey-hover-box,
-    .journey-school:nth-child(2) .journey-hover-box,
-    .journey-school:nth-child(3) .journey-hover-box,
-    .journey-school:nth-child(4) .journey-hover-box,
-    .journey-school:nth-child(5) .journey-hover-box {
-        position: relative;
-        top: auto;
-        left: 50%;
-        right: auto;
-        bottom: auto;
-        width: calc(100vw - 30px);
-        max-width: calc(100vw - 30px);
-        max-height: none;
-        margin: 24px 0 0;
-        padding: 28px 24px;
-        box-sizing: border-box;
-        overflow: visible;
-        transform: translateX(-50%) translateY(-12px) scale(.97);
-        transform-origin: top center;
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        z-index: 2000;
-    }
-
-    /* Hover must NEVER reveal a mobile box. */
-
-    .journey-school:hover .journey-hover-box,
-    .journey-school:nth-child(1):hover .journey-hover-box,
-    .journey-school:nth-child(2):hover .journey-hover-box,
-    .journey-school:nth-child(3):hover .journey-hover-box,
-    .journey-school:nth-child(4):hover .journey-hover-box,
-    .journey-school:nth-child(5):hover .journey-hover-box {
-        position: relative;
-        top: auto;
-        left: auto;
-        right: auto;
-        bottom: auto;
-        transform: translateX(-50%) translateY(-12px) scale(.97);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-    }
-
-    /*
-       CLICKED SCHOOL:
-       The box stays fully visible until .active is removed.
-       Because it is in normal flow, the following image is pushed
-       down and can never sit behind the open text box.
-    */
-
-    .journey-school.active {
-        z-index: 50;
-    }
-
-    .journey-school.active .journey-hover-box,
-    .journey-school:nth-child(1).active .journey-hover-box,
-    .journey-school:nth-child(2).active .journey-hover-box,
-    .journey-school:nth-child(3).active .journey-hover-box,
-    .journey-school:nth-child(4).active .journey-hover-box,
-    .journey-school:nth-child(5).active .journey-hover-box {
-        position: relative;
-        top: auto;
-        left: 50%;
-        right: auto;
-        bottom: auto;
-        width: calc(100vw - 30px);
-        max-width: calc(100vw - 30px);
-        max-height: none;
-        margin: 24px 0 0;
-        overflow: visible;
-        transform: translateX(-50%) translateY(0) scale(1);
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        z-index: 2000;
-    }
-
-    .journey-school.active .journey-school-image {
-        transform: scale(1.05);
-        border-color: var(--about-pink);
-        box-shadow:
-            0 0 25px rgba(255,79,168,.45),
-            0 0 70px rgba(255,79,168,.20);
-    }
-
-    .journey-school.active .journey-school-image img {
-        transform: scale(1.05);
-        filter: brightness(.40);
-    }
-
-    .journey-hover-box h3 {
-        font-size: 32px;
-    }
-
-    .journey-hover-box p {
-        font-size: 18px;
-        line-height: 1.75;
-    }
-
-}
-
-
-/* =========================================================
-   SMALL PHONES
+   MOBILE
+   OPENED TEXT BOXES GO INTO THE PAGE FLOW
    ========================================================= */
 
 @media (max-width: 600px) {
 
-    .journey-treadmill {
-        padding-left: 8px;
-        padding-right: 8px;
+    .journey-track {
+
+        width:
+            100%;
+
+        display:
+            flex;
+
+        flex-direction:
+            column;
+
+        align-items:
+            center;
+
+        gap:
+            90px;
+
     }
 
-    .journey-track {
-        gap: 70px;
-    }
 
     .journey-school,
+
     .journey-school:nth-child(1),
+
     .journey-school:nth-child(2),
+
     .journey-school:nth-child(3),
+
     .journey-school:nth-child(4),
+
     .journey-school:nth-child(5) {
-        width: min(210px, 100%);
+
+        width:
+            min(100%, 330px);
+
+        max-width:
+            330px;
+
+        height:
+            auto;
+
+        flex-shrink:
+            0;
+
     }
+
 
     .journey-school-image {
-        width: min(190px, 78vw);
-        height: min(190px, 78vw);
+
+        width:
+            min(210px, 75vw);
+
+        height:
+            min(210px, 75vw);
+
+        flex-shrink:
+            0;
+
     }
 
-    .journey-hover-box,
-    .journey-school.active .journey-hover-box,
-    .journey-school:hover .journey-hover-box {
-        width: calc(100vw - 24px);
-        max-width: calc(100vw - 24px);
-        padding: 25px 20px;
-        margin-top: 22px;
+
+    /* CLOSED BOX */
+
+    .journey-hover-box {
+
+        position:
+            absolute;
+
+        top:
+            calc(100% + 25px);
+
+        left:
+            50%;
+
+        right:
+            auto;
+
+        width:
+            100%;
+
+        max-width:
+            100%;
+
+        margin:
+            0;
+
+        box-sizing:
+            border-box;
+
+        opacity:
+            0;
+
+        visibility:
+            hidden;
+
+        pointer-events:
+            none;
+
+        transform:
+            translateX(-50%)
+            translateY(-15px)
+            scale(.97);
+
     }
 
-    .journey-hover-box h3 {
-        font-size: 30px;
+
+    /* NO DESKTOP HOVER ON MOBILE */
+
+    .journey-school:hover
+    .journey-hover-box {
+
+        opacity:
+            0;
+
+        visibility:
+            hidden;
+
+        pointer-events:
+            none;
+
+        transform:
+            translateX(-50%)
+            translateY(-15px)
+            scale(.97);
+
     }
 
-    .journey-hover-box p {
-        font-size: 17px;
-        line-height: 1.7;
+
+    /* =====================================================
+       OPEN BOX
+       THIS IS THE IMPORTANT FIX:
+       position: relative means the box becomes part of the
+       school's normal height and pushes the next image down.
+       ===================================================== */
+
+    .journey-school.active {
+
+        z-index:
+            100;
+
+    }
+
+
+    .journey-school.active
+    .journey-hover-box {
+
+        position:
+            relative;
+
+        top:
+            auto;
+
+        left:
+            auto;
+
+        right:
+            auto;
+
+        width:
+            100%;
+
+        max-width:
+            100%;
+
+        margin-top:
+            25px;
+
+        margin-left:
+            0;
+
+        margin-right:
+            0;
+
+        box-sizing:
+            border-box;
+
+        opacity:
+            1;
+
+        visibility:
+            visible;
+
+        pointer-events:
+            auto;
+
+        transform:
+            none;
+
+    }
+
+
+    /* OPENED IMAGE */
+
+    .journey-school.active
+    .journey-school-image {
+
+        transform:
+            scale(1.04);
+
+    }
+
+
+    .journey-school.active
+    .journey-school-image img {
+
+        transform:
+            scale(1.05);
+
+        filter:
+            brightness(.40);
+
+    }
+
+
+    /* THE OPEN BOX CAN BE TAPPED TO CLOSE */
+
+    .journey-school.active
+    .journey-hover-box {
+
+        cursor:
+            pointer;
+
     }
 
 }
