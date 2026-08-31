@@ -2486,3 +2486,338 @@ body {
     }
 
 }
+/* =========================================================
+   FINAL FIVE-DICE DISPLAY FIX
+   ONLY THE JOURNEY GRID / HOVER BOX BEHAVIOUR IS OVERRIDDEN
+   EVERYTHING ABOVE REMAINS UNCHANGED.
+   ========================================================= */
+
+/* Desktop: make the complete five-image formation fluid rather than
+   relying on a fixed 230px gap that can overflow narrower laptops. */
+@media (min-width: 851px) {
+
+    .journey-treadmill {
+        width: 100%;
+        padding-left: clamp(15px, 3vw, 40px);
+        padding-right: clamp(15px, 3vw, 40px);
+        box-sizing: border-box;
+        overflow: visible;
+    }
+
+    .journey-track {
+        width: min(1320px, 100%);
+        max-width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: clamp(20px, 6vw, 120px);
+        row-gap: clamp(90px, 7vw, 140px);
+        box-sizing: border-box;
+    }
+
+    .journey-school {
+        width: min(250px, 100%);
+        min-width: 0;
+    }
+
+    .journey-school-image {
+        width: clamp(170px, 17vw, 250px);
+        height: clamp(170px, 17vw, 250px);
+    }
+
+    /* Every information box is constrained by the viewport width. */
+    .journey-hover-box {
+        width: min(600px, calc(100vw - 40px));
+        max-width: calc(100vw - 40px);
+        box-sizing: border-box;
+    }
+
+    /* Top-left and bottom-left boxes open inward. */
+    .journey-school:nth-child(1) .journey-hover-box,
+    .journey-school:nth-child(4) .journey-hover-box {
+        left: 0;
+        transform: translateX(0) translateY(-20px) scale(.96);
+    }
+
+    .journey-school:nth-child(1):hover .journey-hover-box,
+    .journey-school:nth-child(4):hover .journey-hover-box {
+        transform: translateX(0) translateY(0) scale(1);
+    }
+
+    /* Top-right and bottom-right boxes open inward. */
+    .journey-school:nth-child(2) .journey-hover-box,
+    .journey-school:nth-child(5) .journey-hover-box {
+        left: auto;
+        right: 0;
+        transform: translateX(0) translateY(-20px) scale(.96);
+    }
+
+    .journey-school:nth-child(2):hover .journey-hover-box,
+    .journey-school:nth-child(5):hover .journey-hover-box {
+        transform: translateX(0) translateY(0) scale(1);
+    }
+
+    /* Bottom-row boxes open upward so they do not disappear below
+       the browser viewport when the user hovers them. */
+    .journey-school:nth-child(4) .journey-hover-box,
+    .journey-school:nth-child(5) .journey-hover-box {
+        top: auto;
+        bottom: calc(100% + 24px);
+        transform: translateX(0) translateY(20px) scale(.96);
+    }
+
+    .journey-school:nth-child(4):hover .journey-hover-box,
+    .journey-school:nth-child(5):hover .journey-hover-box {
+        transform: translateX(0) translateY(0) scale(1);
+    }
+
+    /* Centre box remains centred. */
+    .journey-school:nth-child(3) .journey-hover-box {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%) translateY(-20px) scale(.96);
+    }
+
+    .journey-school:nth-child(3):hover .journey-hover-box {
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   LAPTOPS — TIGHTER FORMATION
+   ========================================================= */
+
+@media (min-width: 851px) and (max-width: 1200px) {
+
+    .journey-track {
+        width: min(1000px, 100%);
+        column-gap: clamp(15px, 4vw, 55px);
+        row-gap: 100px;
+    }
+
+    .journey-school {
+        width: 210px;
+    }
+
+    .journey-school-image {
+        width: 190px;
+        height: 190px;
+    }
+
+    .journey-hover-box {
+        width: min(500px, calc(100vw - 30px));
+        max-width: calc(100vw - 30px);
+        padding: 32px 36px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE — ONE IMAGE PER ROW
+   TAP OPENS A FULLY VISIBLE MODAL-STYLE TEXT BOX
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .journey-treadmill {
+        width: 100%;
+        padding: 20px 15px 90px;
+        overflow: visible;
+    }
+
+    .journey-track {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 90px;
+    }
+
+    .journey-school,
+    .journey-school:nth-child(1),
+    .journey-school:nth-child(2),
+    .journey-school:nth-child(3),
+    .journey-school:nth-child(4),
+    .journey-school:nth-child(5) {
+        width: 230px;
+        min-width: 0;
+        position: relative;
+        z-index: 5;
+    }
+
+    .journey-school-image {
+        width: 210px;
+        height: 210px;
+    }
+
+    /* Kill the desktop hover behaviour on touch-sized layouts. */
+    .journey-school:hover {
+        z-index: 5;
+    }
+
+    .journey-school:hover .journey-school-image {
+        transform: none;
+        border-color: rgba(255,79,168,.25);
+        box-shadow: none;
+    }
+
+    .journey-school:hover .journey-school-image img {
+        transform: none;
+        filter: none;
+    }
+
+    /* The box is fixed to the viewport rather than absolutely attached
+       beneath the image. This prevents it from sitting underneath the
+       next image or being clipped by the journey layout. */
+    .journey-hover-box,
+    .journey-school:nth-child(1) .journey-hover-box,
+    .journey-school:nth-child(2) .journey-hover-box,
+    .journey-school:nth-child(3) .journey-hover-box,
+    .journey-school:nth-child(4) .journey-hover-box,
+    .journey-school:nth-child(5) .journey-hover-box {
+
+        position: fixed;
+
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+
+        width: min(520px, calc(100vw - 30px));
+        max-width: calc(100vw - 30px);
+        max-height: calc(100vh - 30px);
+
+        padding: 30px 28px;
+
+        box-sizing: border-box;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+
+        transform: translate(-50%, -50%) scale(.97);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        z-index: 2000;
+    }
+
+    /* Hover alone must never open a mobile box. */
+    .journey-school:hover .journey-hover-box,
+    .journey-school:nth-child(1):hover .journey-hover-box,
+    .journey-school:nth-child(2):hover .journey-hover-box,
+    .journey-school:nth-child(3):hover .journey-hover-box,
+    .journey-school:nth-child(4):hover .journey-hover-box,
+    .journey-school:nth-child(5):hover .journey-hover-box {
+
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+
+        transform: translate(-50%, -50%) scale(.97);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    /* The active box is entirely on top of the page and remains there
+       until the existing JavaScript removes .active. */
+    .journey-school.active .journey-hover-box,
+    .journey-school:nth-child(1).active .journey-hover-box,
+    .journey-school:nth-child(2).active .journey-hover-box,
+    .journey-school:nth-child(3).active .journey-hover-box,
+    .journey-school:nth-child(4).active .journey-hover-box,
+    .journey-school:nth-child(5).active .journey-hover-box {
+
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+
+        width: min(520px, calc(100vw - 30px));
+        max-width: calc(100vw - 30px);
+        max-height: calc(100vh - 30px);
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        transform: translate(-50%, -50%) scale(1);
+
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        z-index: 2000;
+    }
+
+    .journey-school.active .journey-school-image {
+        transform: scale(1.08);
+        border-color: var(--about-pink);
+        box-shadow:
+            0 0 25px rgba(255,79,168,.45),
+            0 0 70px rgba(255,79,168,.20);
+    }
+
+    .journey-school.active .journey-school-image img {
+        transform: scale(1.05);
+        filter: brightness(.40);
+    }
+
+    .journey-hover-box h3 {
+        font-size: 32px;
+    }
+
+    .journey-hover-box p {
+        font-size: 18px;
+        line-height: 1.75;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL PHONES — USE EVERY AVAILABLE PIXEL
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .journey-treadmill {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .journey-track {
+        gap: 85px;
+    }
+
+    .journey-school,
+    .journey-school:nth-child(1),
+    .journey-school:nth-child(2),
+    .journey-school:nth-child(3),
+    .journey-school:nth-child(4),
+    .journey-school:nth-child(5) {
+        width: 220px;
+    }
+
+    .journey-school-image {
+        width: 200px;
+        height: 200px;
+    }
+
+    .journey-hover-box,
+    .journey-school.active .journey-hover-box,
+    .journey-school:hover .journey-hover-box {
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        padding: 26px 22px;
+    }
+
+}
