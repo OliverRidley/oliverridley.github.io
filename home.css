@@ -598,7 +598,7 @@ display:grid;
 
 grid-template-columns:repeat(3,1fr);
 
-gap:35px;
+gap:5px;
  
 
 }
@@ -2262,5 +2262,43 @@ box-shadow:
 .intro-glitter.fade-out {
 
     opacity: 0;
+
+}
+
+/*======================================================
+  CINEMATIC INTRO PERFORMANCE
+======================================================*/
+
+body.home-intro-active .hero-content,
+body.home-intro-active .hero-content::before,
+body.home-intro-active .hero-content::after,
+body.home-intro-active .hero-image,
+body.home-intro-active .hero-image::before{
+
+    backface-visibility:hidden;
+
+    -webkit-backface-visibility:hidden;
+
+    perspective:1000px;
+
+}
+
+
+body.home-intro-active .hero-content,
+body.home-intro-active .hero-image{
+
+    transform-style:preserve-3d;
+
+}
+
+
+body.home-intro-active .hero-name-white,
+body.home-intro-active .hero-name-grey{
+
+    backface-visibility:hidden;
+
+    -webkit-font-smoothing:antialiased;
+
+    text-rendering:geometricPrecision;
 
 }
