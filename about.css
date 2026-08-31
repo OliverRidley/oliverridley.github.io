@@ -2486,3 +2486,513 @@ body {
     }
 
 }
+
+
+/* =========================================================
+   =========================================================
+   MOBILE JOURNEY — FINAL LAYOUT FIX
+   =========================================================
+   
+   IMPORTANT:
+   These rules intentionally come AFTER the original
+   600px rules above so they override the old absolute
+   positioning.
+
+   On mobile the information box becomes part of the
+   normal document flow. Therefore, when PRAXIS or AMDA
+   opens, its text box physically pushes the next image
+   down instead of sitting underneath it.
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+
+    /* -----------------------------------------------------
+       JOURNEY SECTION
+       ----------------------------------------------------- */
+
+    .journey-section {
+
+        width:
+            100%;
+
+        padding:
+            100px 0 130px;
+
+        overflow:
+            visible;
+
+    }
+
+
+    /* -----------------------------------------------------
+       JOURNEY TRACK
+       ----------------------------------------------------- */
+
+    .journey-treadmill {
+
+        width:
+            100%;
+
+        padding:
+            20px 20px 70px;
+
+        box-sizing:
+            border-box;
+
+        overflow:
+            visible;
+
+    }
+
+
+    .journey-track {
+
+        width:
+            100%;
+
+        margin:
+            0;
+
+        display:
+            flex;
+
+        flex-direction:
+            column;
+
+        align-items:
+            center;
+
+        gap:
+            70px;
+
+        box-sizing:
+            border-box;
+
+        overflow:
+            visible;
+
+    }
+
+
+    /* -----------------------------------------------------
+       EACH SCHOOL
+
+       The school itself is now allowed to grow when its
+       information box opens.
+       ----------------------------------------------------- */
+
+    .journey-school,
+    .journey-school:nth-child(1),
+    .journey-school:nth-child(2),
+    .journey-school:nth-child(3),
+    .journey-school:nth-child(4),
+    .journey-school:nth-child(5) {
+
+        width:
+            100%;
+
+        max-width:
+            360px;
+
+        height:
+            auto;
+
+        min-height:
+            0;
+
+        margin:
+            0;
+
+        position:
+            relative;
+
+        display:
+            flex;
+
+        flex-direction:
+            column;
+
+        align-items:
+            center;
+
+        justify-content:
+            flex-start;
+
+        grid-column:
+            auto;
+
+        grid-row:
+            auto;
+
+        overflow:
+            visible;
+
+        z-index:
+            5;
+
+    }
+
+
+    /* -----------------------------------------------------
+       IMAGE
+       ----------------------------------------------------- */
+
+    .journey-school-image {
+
+        width:
+            210px;
+
+        height:
+            210px;
+
+        flex-shrink:
+            0;
+
+        border-radius:
+            50%;
+
+        position:
+            relative;
+
+        z-index:
+            10;
+
+        cursor:
+            pointer;
+
+        transform:
+            none;
+
+        transition:
+
+            transform .45s ease,
+
+            border-color .45s ease,
+
+            box-shadow .45s ease;
+
+    }
+
+
+    /* -----------------------------------------------------
+       DISABLE DESKTOP HOVER EFFECT
+       ----------------------------------------------------- */
+
+    .journey-school:hover {
+
+        z-index:
+            5;
+
+        transform:
+            none;
+
+    }
+
+
+    .journey-school:hover
+    .journey-school-image {
+
+        transform:
+            none;
+
+        border-color:
+            rgba(255,79,168,.25);
+
+        box-shadow:
+            none;
+
+    }
+
+
+    .journey-school:hover
+    .journey-school-image img {
+
+        transform:
+            none;
+
+        filter:
+            none;
+
+    }
+
+
+    /* -----------------------------------------------------
+       INFORMATION BOX — CLOSED
+
+       The box is removed from the flow while closed.
+       ----------------------------------------------------- */
+
+    .journey-hover-box {
+
+        position:
+            relative;
+
+        top:
+            auto;
+
+        left:
+            auto;
+
+        width:
+            100%;
+
+        max-width:
+            340px;
+
+        height:
+            auto;
+
+        max-height:
+            none;
+
+        margin:
+            25px auto 0;
+
+        padding:
+            28px;
+
+        box-sizing:
+            border-box;
+
+        transform:
+            translateY(-12px)
+            scale(.97);
+
+        background:
+            rgba(8,8,8,.98);
+
+        border:
+            1px solid
+            rgba(255,79,168,.75);
+
+        border-radius:
+            24px;
+
+        backdrop-filter:
+            blur(20px);
+
+        box-shadow:
+
+            0 25px 80px
+            rgba(0,0,0,.80),
+
+            0 0 50px
+            rgba(255,79,168,.18);
+
+        opacity:
+            0;
+
+        visibility:
+            hidden;
+
+        pointer-events:
+            none;
+
+        display:
+            none;
+
+        transition:
+
+            opacity .35s ease,
+
+            transform .35s ease;
+
+    }
+
+
+    /* -----------------------------------------------------
+       COMPLETELY DISABLE HOVER BOX ON MOBILE
+       ----------------------------------------------------- */
+
+    .journey-school:hover
+    .journey-hover-box {
+
+        opacity:
+            0;
+
+        visibility:
+            hidden;
+
+        pointer-events:
+            none;
+
+        display:
+            none;
+
+        transform:
+            translateY(-12px)
+            scale(.97);
+
+    }
+
+
+    /* -----------------------------------------------------
+       INFORMATION BOX — OPEN
+
+       This is the key fix.
+
+       position: relative means the box occupies real
+       space in the page and pushes the next image down.
+       ----------------------------------------------------- */
+
+    .journey-school.active
+    .journey-hover-box {
+
+        position:
+            relative;
+
+        top:
+            auto;
+
+        left:
+            auto;
+
+        display:
+            block;
+
+        width:
+            100%;
+
+        max-width:
+            340px;
+
+        height:
+            auto;
+
+        max-height:
+            none;
+
+        margin:
+            25px auto 0;
+
+        opacity:
+            1;
+
+        visibility:
+            visible;
+
+        pointer-events:
+            auto;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+
+    /* -----------------------------------------------------
+       ACTIVE IMAGE
+       ----------------------------------------------------- */
+
+    .journey-school.active
+    .journey-school-image {
+
+        transform:
+            scale(1.05);
+
+        border-color:
+            var(--about-pink);
+
+        box-shadow:
+
+            0 0 25px
+            rgba(255,79,168,.45),
+
+            0 0 70px
+            rgba(255,79,168,.20);
+
+    }
+
+
+    .journey-school.active
+    .journey-school-image img {
+
+        transform:
+            scale(1.05);
+
+        filter:
+            brightness(.40);
+
+    }
+
+
+    /* -----------------------------------------------------
+       BOX LABEL
+       ----------------------------------------------------- */
+
+    .journey-hover-box span {
+
+        display:
+            block;
+
+        margin:
+            0 0 14px;
+
+        font-size:
+            14px;
+
+        line-height:
+            1.4;
+
+        letter-spacing:
+            4px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       BOX HEADING
+       ----------------------------------------------------- */
+
+    .journey-hover-box h3 {
+
+        margin:
+            0 0 18px;
+
+        font-size:
+            32px;
+
+        line-height:
+            1.05;
+
+    }
+
+
+    /* -----------------------------------------------------
+       BOX TEXT
+       ----------------------------------------------------- */
+
+    .journey-hover-box p {
+
+        margin:
+            0;
+
+        font-size:
+            17px;
+
+        line-height:
+            1.75;
+
+        font-weight:
+            300;
+
+        color:
+            #c9c9c9;
+
+    }
+
+
+    /* -----------------------------------------------------
+       ACTIVE SCHOOL SPACING
+       ----------------------------------------------------- */
+
+    .journey-school.active {
+
+        padding-bottom:
+            5px;
+
+    }
+
+}
