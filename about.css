@@ -12,7 +12,9 @@
 :root {
 
     --about-pink: #ff4fa8;
---page-accent: #ff4fa8;
+
+    --page-accent: #ff4fa8;
+
     --about-pink-light: #ff8bc8;
 
     --about-pink-soft: #ffd1e8;
@@ -52,7 +54,7 @@ body {
    ABOUT HERO
    ========================================================= */
 
- .about-hero {
+.about-hero {
 
     max-width: 1500px;
 
@@ -390,6 +392,8 @@ body {
 
 /* =========================================================
    INFORMATION GRID
+   CASTING PROFILE | RESUME
+   TRAINING        | CV
    ========================================================= */
 
 .bottom-grid {
@@ -405,35 +409,31 @@ body {
     display: grid;
 
     grid-template-columns:
-        1.15fr
-        .85fr;
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    grid-template-rows:
+        auto
+        auto;
 
     gap: 30px;
 
-    align-items: start;
+    align-items: stretch;
 
 }
 
 
-.left-column {
-
-    display: grid;
-
-    gap: 30px;
-
-}
-
-
-.right-column {
-
-    display: grid;
-
-    gap: 30px;
-
-}
-
+/* =========================================================
+   ALL FOUR GRID CARDS
+   ========================================================= */
 
 .info-card {
+
+    width: 100%;
+
+    min-width: 0;
+
+    box-sizing: border-box;
 
     padding: 40px;
 
@@ -442,7 +442,7 @@ body {
 
     border:
         1px solid
-        rgba(255,79,168,.15);
+        rgba(255,79,168,.35);
 
     border-radius: 25px;
 
@@ -454,33 +454,46 @@ body {
 }
 
 
+/* =========================================================
+   ALL FOUR CARDS — HOVER
+   ========================================================= */
+
 .info-card:hover {
 
-    transform: translateY(-5px);
+    transform:
+        translateY(-5px);
 
     border-color:
-        rgba(255,79,168,.5);
+        rgba(255,79,168,.75);
 
     box-shadow:
         0 20px 60px
-        rgba(255,79,168,.10);
+        rgba(255,79,168,.15);
 
 }
 
 
+/* =========================================================
+   CARD HEADINGS
+   ========================================================= */
+
 .info-card h2 {
 
-    margin: 0 0 30px;
+    margin:
+        0 0 30px;
 
     font-family:
         "Cormorant Garamond",
         serif;
 
-    font-size: 42px;
+    font-size:
+        42px;
 
-    font-weight: 500;
+    font-weight:
+        500;
 
-    color: #ffffff;
+    color:
+        #ffffff;
 
 }
 
@@ -495,7 +508,7 @@ body {
 
     grid-template-columns:
         150px
-        1fr;
+        minmax(0, 1fr);
 
     gap: 20px;
 
@@ -510,31 +523,39 @@ body {
 
 .detail-row:last-child {
 
-    border-bottom: none;
+    border-bottom:
+        none;
 
 }
 
 
 .detail-row span {
 
-    color: #777777;
+    color:
+        #777777;
 
-    font-size: 19px;
+    font-size:
+        19px;
 
-    letter-spacing: 1px;
+    letter-spacing:
+        1px;
 
 }
 
 
 .detail-row strong {
 
-    color: #dddddd;
+    color:
+        #dddddd;
 
-    font-size: 19px;
+    font-size:
+        19px;
 
-    line-height: 1.8;
+    line-height:
+        1.8;
 
-    font-weight: 400;
+    font-weight:
+        400;
 
 }
 
@@ -545,7 +566,8 @@ body {
 
 .training-item {
 
-    padding: 22px 0;
+    padding:
+        22px 0;
 
     border-bottom:
         1px solid
@@ -556,150 +578,277 @@ body {
 
 .training-item:last-child {
 
-    border-bottom: none;
+    border-bottom:
+        none;
 
 }
 
 
 .training-item h3 {
 
-    margin: 0 0 10px;
+    margin:
+        0 0 10px;
 
-    font-size: 20px;
+    font-size:
+        20px;
 
-    font-weight: 500;
+    font-weight:
+        500;
 
-    color: #ffffff;
+    color:
+        #ffffff;
 
 }
 
 
 .training-item p {
 
-    margin: 0;
+    margin:
+        0;
 
-    color: #999999;
+    color:
+        #999999;
 
-    font-size: 19px;
+    font-size:
+        19px;
 
-    line-height: 1.8;
+    line-height:
+        1.8;
 
 }
 
 
 /* =========================================================
-   RESUME
+   RESUME CARD
    ========================================================= */
 
 .resume-card {
 
-    height: fit-content;
+    width:
+        100%;
+
+    min-width:
+        0;
+
+    box-sizing:
+        border-box;
+
+    text-align:
+        center;
 
 }
 
+
+/* =========================================================
+   RESUME CONTENT
+   ========================================================= */
 
 .resume-box {
 
-    text-align: center;
+    width:
+        100%;
+
+    margin:
+        0;
+
+    text-align:
+        center;
 
 }
 
 
-.resume-link {
+/* =========================================================
+   RESUME VIEWER
+   ========================================================= */
 
-    display: block;
+.resume-viewer {
 
-    overflow: hidden;
+    width:
+        100%;
 
-    border-radius: 15px;
+    height:
+        650px;
+
+    overflow:
+        hidden;
+
+    border-radius:
+        15px;
+
+    border:
+        1px solid
+        rgba(255,79,168,.35);
+
+    background:
+        #090909;
+
+    box-sizing:
+        border-box;
+
+    box-shadow:
+        0 0 25px
+        rgba(255,79,168,.06);
 
 }
 
 
-.resume-link img {
+.resume-viewer img {
 
-    width: 100%;
+    width:
+        100%;
 
-    display: block;
+    height:
+        100%;
+
+    display:
+        block;
+
+    object-fit:
+        contain;
+
+    cursor:
+        pointer;
 
     transition:
-        transform .5s ease;
+        transform .4s ease,
+        opacity .4s ease;
 
 }
 
 
-.resume-link:hover img {
+.resume-viewer img:hover {
 
-    transform: scale(1.03);
+    transform:
+        scale(1.02);
+
+    opacity:
+        .9;
 
 }
 
 
 .resume-box p {
 
-    color: #999999;
+    margin:
+        20px 0 0;
 
-    line-height: 1.7;
+    color:
+        #999999;
 
-    font-size: 19px;
+    line-height:
+        1.7;
+
+    font-size:
+        19px;
 
 }
 
 
 /* =========================================================
-   CV
+   CV CARD
    ========================================================= */
 
 .cv-card {
 
-    text-align: center;
+    width:
+        100%;
+
+    min-width:
+        0;
+
+    box-sizing:
+        border-box;
+
+    text-align:
+        center;
 
 }
 
+
+/* =========================================================
+   CV CONTENT
+   ========================================================= */
 
 .cv-box {
 
-    width: 100%;
+    width:
+        100%;
 
-    display: flex;
+    margin:
+        0;
 
-    justify-content: center;
-
-    margin-bottom: 25px;
-
-}
-
-
-.cv-page-link {
-
-    display: block;
-
-    width: 100%;
-
-    overflow: hidden;
-
-    border-radius: 15px;
+    text-align:
+        center;
 
 }
 
 
-.cv-page {
+/* =========================================================
+   CV VIEWER
+   ========================================================= */
 
-    width: 100%;
+.cv-viewer {
 
-    height: auto;
+    width:
+        100%;
 
-    display: block;
+    height:
+        650px;
+
+    overflow:
+        hidden;
+
+    border-radius:
+        15px;
+
+    border:
+        1px solid
+        rgba(255,79,168,.35);
+
+    background:
+        #090909;
+
+    box-sizing:
+        border-box;
+
+    box-shadow:
+        0 0 25px
+        rgba(255,79,168,.06);
+
+}
+
+
+.cv-viewer img {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    display:
+        block;
+
+    object-fit:
+        contain;
+
+    cursor:
+        pointer;
 
     transition:
-        transform .5s ease;
+        transform .4s ease,
+        opacity .4s ease;
 
 }
 
 
-.cv-page-link:hover .cv-page {
+.cv-viewer img:hover {
 
-    transform: scale(1.03);
+    transform:
+        scale(1.02);
+
+    opacity:
+        .9;
 
 }
 
@@ -710,21 +859,27 @@ body {
 
 .button {
 
-    display: inline-block;
+    display:
+        inline-block;
 
-    padding: 14px 25px;
+    padding:
+        14px 25px;
 
     border:
         1px solid
         var(--about-pink);
 
-    border-radius: 30px;
+    border-radius:
+        30px;
 
-    color: white;
+    color:
+        white;
 
-    text-decoration: none;
+    text-decoration:
+        none;
 
-    transition: .3s ease;
+    transition:
+        .3s ease;
 
 }
 
@@ -815,22 +970,28 @@ body {
 
 .journey-label {
 
-    margin: 0 0 25px;
+    margin:
+        0 0 25px;
 
-    font-size: 20px;
+    font-size:
+        20px;
 
-    font-weight: 500;
+    font-weight:
+        500;
 
-    letter-spacing: 5px;
+    letter-spacing:
+        5px;
 
-    color: var(--about-pink);
+    color:
+        var(--about-pink);
 
 }
 
 
 .journey-heading h2 {
 
-    margin: 0;
+    margin:
+        0;
 
     font-family:
         "Cormorant Garamond",
@@ -839,18 +1000,22 @@ body {
     font-size:
         clamp(55px,7vw,95px);
 
-    line-height: .9;
+    line-height:
+        .9;
 
-    font-weight: 500;
+    font-weight:
+        500;
 
-    color: #ffffff;
+    color:
+        #ffffff;
 
 }
 
 
 .journey-heading h2 span {
 
-    color: var(--about-pink);
+    color:
+        var(--about-pink);
 
     text-shadow:
         0 0 25px
@@ -861,21 +1026,27 @@ body {
 
 .journey-description {
 
-    max-width: 850px;
+    max-width:
+        850px;
 
-    margin-top: 40px;
+    margin-top:
+        40px;
 
     font-family:
         "Inter",
         sans-serif;
 
-    font-size: 23px;
+    font-size:
+        23px;
 
-    line-height: 1.9;
+    line-height:
+        1.9;
 
-    font-weight: 300;
+    font-weight:
+        300;
 
-    color: #bdbdbd;
+    color:
+        #bdbdbd;
 
 }
 
@@ -886,29 +1057,26 @@ body {
 
 .journey-treadmill {
 
-    width: 100%;
+    width:
+        100%;
 
-    position: relative;
+    position:
+        relative;
 
-    z-index: 5;
+    z-index:
+        5;
 
     padding:
         30px 40px 100px;
 
-    box-sizing: border-box;
+    box-sizing:
+        border-box;
 
 }
 
 
 /* =========================================================
    GRID
-
-       ●                       ●
-
-                ●
-
-       ●                       ●
-
    ========================================================= */
 
 .journey-track {
@@ -919,7 +1087,8 @@ body {
     margin:
         0 auto;
 
-    display: grid;
+    display:
+        grid;
 
     grid-template-columns:
         repeat(3, 1fr);
@@ -929,13 +1098,17 @@ body {
         auto
         auto;
 
-    column-gap: 230px;
+    column-gap:
+        230px;
 
-    row-gap: 170px;
+    row-gap:
+        170px;
 
-    justify-items: center;
+    justify-items:
+        center;
 
-    align-items: start;
+    align-items:
+        start;
 
 }
 
@@ -946,19 +1119,26 @@ body {
 
 .journey-school {
 
-    width: 270px;
+    width:
+        270px;
 
-    position: relative;
+    position:
+        relative;
 
-    display: flex;
+    display:
+        flex;
 
-    flex-direction: column;
+    flex-direction:
+        column;
 
-    align-items: center;
+    align-items:
+        center;
 
-    justify-content: flex-start;
+    justify-content:
+        flex-start;
 
-    z-index: 5;
+    z-index:
+        5;
 
     transition:
         transform .45s ease;
@@ -972,45 +1152,55 @@ body {
 
 .journey-school:nth-child(1) {
 
-    grid-column: 1;
+    grid-column:
+        1;
 
-    grid-row: 1;
+    grid-row:
+        1;
 
 }
 
 
 .journey-school:nth-child(2) {
 
-    grid-column: 3;
+    grid-column:
+        3;
 
-    grid-row: 1;
+    grid-row:
+        1;
 
 }
 
 
 .journey-school:nth-child(3) {
 
-    grid-column: 2;
+    grid-column:
+        2;
 
-    grid-row: 2;
+    grid-row:
+        2;
 
 }
 
 
 .journey-school:nth-child(4) {
 
-    grid-column: 1;
+    grid-column:
+        1;
 
-    grid-row: 3;
+    grid-row:
+        3;
 
 }
 
 
 .journey-school:nth-child(5) {
 
-    grid-column: 3;
+    grid-column:
+        3;
 
-    grid-row: 3;
+    grid-row:
+        3;
 
 }
 
@@ -1021,13 +1211,17 @@ body {
 
 .journey-school-image {
 
-    width: 250px;
+    width:
+        250px;
 
-    height: 250px;
+    height:
+        250px;
 
-    border-radius: 50%;
+    border-radius:
+        50%;
 
-    overflow: hidden;
+    overflow:
+        hidden;
 
     background:
         #090909;
@@ -1036,15 +1230,20 @@ body {
         2px solid
         rgba(255,79,168,.25);
 
-    display: flex;
+    display:
+        flex;
 
-    align-items: center;
+    align-items:
+        center;
 
-    justify-content: center;
+    justify-content:
+        center;
 
-    position: relative;
+    position:
+        relative;
 
-    cursor: pointer;
+    cursor:
+        pointer;
 
     transition:
         transform .5s ease,
@@ -1056,13 +1255,17 @@ body {
 
 .journey-school-image img {
 
-    width: 100%;
+    width:
+        100%;
 
-    height: 100%;
+    height:
+        100%;
 
-    display: block;
+    display:
+        block;
 
-    object-fit: cover;
+    object-fit:
+        cover;
 
     transition:
         transform .6s ease,
@@ -1077,7 +1280,8 @@ body {
 
 .journey-school:hover {
 
-    z-index: 100;
+    z-index:
+        100;
 
 }
 
@@ -1121,14 +1325,17 @@ body {
 
 .journey-hover-box {
 
-    position: absolute;
+    position:
+        absolute;
 
     top:
         calc(100% + 30px);
 
-    left: 50%;
+    left:
+        50%;
 
-    width: 600px;
+    width:
+        600px;
 
     max-width:
         75vw;
@@ -1136,7 +1343,8 @@ body {
     padding:
         38px 45px;
 
-    box-sizing: border-box;
+    box-sizing:
+        border-box;
 
     transform:
         translateX(-50%)
@@ -1164,11 +1372,14 @@ body {
         0 0 50px
         rgba(255,79,168,.18);
 
-    opacity: 0;
+    opacity:
+        0;
 
-    visibility: hidden;
+    visibility:
+        hidden;
 
-    pointer-events: none;
+    pointer-events:
+        none;
 
     transition:
 
@@ -1188,9 +1399,35 @@ body {
 .journey-school:hover
 .journey-hover-box {
 
-    opacity: 1;
+    opacity:
+        1;
 
-    visibility: visible;
+    visibility:
+        visible;
+
+    transform:
+        translateX(-50%)
+        translateY(0)
+        scale(1);
+
+}
+
+
+/* =========================================================
+   CLICKED / ACTIVE BOX
+   ========================================================= */
+
+.journey-school.active
+.journey-hover-box {
+
+    opacity:
+        1;
+
+    visibility:
+        visible;
+
+    pointer-events:
+        auto;
 
     transform:
         translateX(-50%)
@@ -1206,19 +1443,24 @@ body {
 
 .journey-hover-box span {
 
-    display: block;
+    display:
+        block;
 
-    margin-bottom: 14px;
+    margin-bottom:
+        14px;
 
     font-family:
         "Inter",
         sans-serif;
 
-    font-size: 16px;
+    font-size:
+        16px;
 
-    letter-spacing: 5px;
+    letter-spacing:
+        5px;
 
-    text-transform: uppercase;
+    text-transform:
+        uppercase;
 
     color:
         var(--about-pink);
@@ -1239,11 +1481,14 @@ body {
         "Cormorant Garamond",
         serif;
 
-    font-size: 40px;
+    font-size:
+        40px;
 
-    line-height: 1;
+    line-height:
+        1;
 
-    font-weight: 500;
+    font-weight:
+        500;
 
     color:
         #ffffff;
@@ -1257,17 +1502,21 @@ body {
 
 .journey-hover-box p {
 
-    margin: 0;
+    margin:
+        0;
 
     font-family:
         "Inter",
         sans-serif;
 
-    font-size: 19px;
+    font-size:
+        19px;
 
-    line-height: 1.85;
+    line-height:
+        1.85;
 
-    font-weight: 300;
+    font-weight:
+        300;
 
     color:
         #c9c9c9;
@@ -1277,56 +1526,79 @@ body {
 
 /* ======================================================
    REUSABLE CONTACT CTA
-====================================================== */
+   ====================================================== */
 
 .page-contact {
 
-    max-width: 1400px;
+    max-width:
+        1400px;
 
-    margin: 120px auto 140px;
+    margin:
+        120px auto 140px;
 
-    padding: 100px 80px;
+    padding:
+        100px 80px;
 
-    display: grid;
+    display:
+        grid;
 
-    grid-template-columns: 1fr 300px;
+    grid-template-columns:
+        1fr 300px;
 
-    gap: 80px;
+    gap:
+        80px;
 
-    align-items: center;
+    align-items:
+        center;
 
-    position: relative;
+    position:
+        relative;
 
-    overflow: visible;
+    overflow:
+        visible;
 
-    background: #090909;
+    background:
+        #090909;
 
-    border: 1px solid rgba(218, 55, 120, 0.7);
+    border:
+        1px solid
+        rgba(218, 55, 120, 0.7);
 
-    border-radius: 30px;
+    border-radius:
+        30px;
 
-    box-sizing: border-box;
+    box-sizing:
+        border-box;
 
-    transition: var(--transition);
+    transition:
+        var(--transition);
 
-    isolation: isolate;
+    isolation:
+        isolate;
 
 }
 
 
 /* ======================================================
    PURPLE BACKGROUND GLOW
-====================================================== */
+   ====================================================== */
 
 .page-contact-glow {
 
-    position: absolute;
+    position:
+        absolute;
 
-    width: 650px;
-    height: 650px;
+    width:
+        650px;
 
-    right: -300px;
-    top: -300px;
+    height:
+        650px;
+
+    right:
+        -300px;
+
+    top:
+        -300px;
 
     background:
         radial-gradient(
@@ -1335,32 +1607,40 @@ body {
             transparent 70%
         );
 
-    border-radius: 50%;
+    border-radius:
+        50%;
 
-    filter: blur(100px);
+    filter:
+        blur(100px);
 
-    pointer-events: none;
+    pointer-events:
+        none;
 
-    transition: 1s ease;
+    transition:
+        1s ease;
 
-    z-index: 0;
+    z-index:
+        0;
 
 }
 
 
 /* ======================================================
    HOVER GLOW
-====================================================== */
+   ====================================================== */
 
 .page-contact:hover {
 
-    border-color: rgba(218, 55, 120, 0.7);
+    border-color:
+        rgba(255,79,168,.7);
 
     box-shadow:
 
-        0 0 35px rgba(170, 70, 255, 0.18),
+        0 0 35px
+        rgba(170, 70, 255, 0.18),
 
-        0 0 100px rgba(170, 70, 255, 0.10);
+        0 0 100px
+        rgba(170, 70, 255, 0.10);
 
 }
 
@@ -1379,215 +1659,196 @@ body {
 
 /* ======================================================
    CONTENT
-====================================================== */
+   ====================================================== */
 
 .page-contact-content {
 
-    position: relative;
+    position:
+        relative;
 
-    z-index: 2;
+    z-index:
+        2;
 
 }
 
 
 /* ======================================================
    LABEL
-====================================================== */
+   ====================================================== */
 
 .page-contact .section-label {
 
-    color:rgba(218, 55, 120, 0.7);
+    color:
+        rgba(218, 55, 120, 0.7);
 
-    margin: 0 0 25px;
+    margin:
+        0 0 25px;
 
 }
 
 
 /* ======================================================
    HEADING
-====================================================== */
+   ====================================================== */
 
 .page-contact h2 {
 
-    margin: 0;
+    margin:
+        0;
 
-    font-size: clamp(60px, 8vw, 105px);
+    font-size:
+        clamp(60px, 8vw, 105px);
 
-    line-height: .85;
+    line-height:
+        .85;
 
-    font-weight: 500;
+    font-weight:
+        500;
 
-    color: #ffffff;
+    color:
+        #ffffff;
 
 }
 
 
 .page-contact h2 span {
 
-    color: rgba(218, 55, 120, 0.7);
+    color:
+        rgba(218, 55, 120, 0.7);
 
 }
 
 
 /* ======================================================
    TEXT
-====================================================== */
+   ====================================================== */
 
 .page-contact-text {
 
-    max-width: 650px;
+    max-width:
+        650px;
 
-    margin: 35px 0 0;
+    margin:
+        35px 0 0;
 
-    font-size: 19px;
+    font-size:
+        19px;
 
-    line-height: 1.8;
+    line-height:
+        1.8;
 
-    font-weight: 300;
+    font-weight:
+        300;
 
-    color: #bdbdbd;
+    color:
+        #bdbdbd;
 
 }
 
 
 /* ======================================================
    BUTTON
-====================================================== */
+   ====================================================== */
 
 .page-contact-button {
 
-    display: inline-block;
+    display:
+        inline-block;
 
-    margin-top: 40px;
+    margin-top:
+        40px;
 
-    padding: 16px 28px;
+    padding:
+        16px 28px;
 
-    background: #d82380;
+    background:
+        #d82380;
 
-    color: #000000;
+    color:
+        #000000;
 
-    text-decoration: none;
+    text-decoration:
+        none;
 
-    font-size: 13px;
+    font-size:
+        13px;
 
-    font-weight: 500;
+    font-weight:
+        500;
 
-    letter-spacing: 2px;
+    letter-spacing:
+        2px;
 
-    transition: var(--transition);
+    transition:
+        var(--transition);
 
 }
 
 
 .page-contact-button:hover {
 
-    background: #ffffff;
+    background:
+        #ffffff;
 
-    color: #000000;
+    color:
+        #000000;
 
-    transform: translateY(-4px);
+    transform:
+        translateY(-4px);
 
     box-shadow:
 
-        0 0 30px rgba(245, 35, 144, 0.45);
+        0 0 30px
+        rgba(245, 35, 144, 0.45);
 
 }
 
 
 /* ======================================================
    SIDE WORDS
-====================================================== */
+   ====================================================== */
 
 .page-contact-side {
 
-    position: relative;
+    position:
+        relative;
 
-    z-index: 2;
+    z-index:
+        2;
 
-    text-align: right;
+    text-align:
+        right;
 
 }
 
 
 .page-contact-side p {
 
-    margin: 12px 0;
+    margin:
+        12px 0;
 
-    font-size: 13px;
+    font-size:
+        13px;
 
-    font-weight: 400;
+    font-weight:
+        400;
 
-    letter-spacing: 5px;
+    letter-spacing:
+        5px;
 
-    color: #777777;
+    color:
+        #777777;
 
-    transition: var(--transition);
+    transition:
+        var(--transition);
 
 }
 
 
 .page-contact:hover .page-contact-side p {
 
-    color: #ff7dc4;
-
-}
-
-
-/* ======================================================
-   RESPONSIVE
-====================================================== */
-
-@media (max-width: 900px) {
-
-    .page-contact {
-
-        grid-template-columns: 1fr;
-
-        padding: 75px 50px;
-
-    }
-
-    .page-contact-side {
-
-        text-align: left;
-
-    }
-
-}
-
-
-@media (max-width: 700px) {
-
-    .page-contact {
-
-        margin: 80px 25px 100px;
-
-        padding: 55px 30px;
-
-        border-radius: 25px;
-
-    }
-
-
-    .page-contact h2 {
-
-        font-size: clamp(55px, 15vw, 80px);
-
-    }
-
-
-    .page-contact-text {
-
-        font-size: 17px;
-
-    }
-
-
-    .page-contact-side {
-
-        margin-top: 15px;
-
-    }
+    color:
+        #ff7dc4;
 
 }
 
@@ -1603,7 +1864,8 @@ body {
         grid-template-columns:
             1fr 380px;
 
-        gap: 60px;
+        gap:
+            60px;
 
     }
 
@@ -1611,40 +1873,75 @@ body {
     .bottom-grid {
 
         grid-template-columns:
-            1fr
-            1fr;
+            1fr 1fr;
+
+        gap:
+            25px;
 
     }
 
 
     .journey-track {
 
-        column-gap: 120px;
+        column-gap:
+            120px;
 
-        row-gap: 140px;
+        row-gap:
+            140px;
 
     }
 
 
     .journey-school-image {
 
-        width: 220px;
+        width:
+            220px;
 
-        height: 220px;
+        height:
+            220px;
 
     }
 
 
     .journey-school {
 
-        width: 240px;
+        width:
+            240px;
 
     }
 
 
     .journey-hover-box {
 
-        width: 500px;
+        width:
+            500px;
+
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — 900px
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .page-contact {
+
+        grid-template-columns:
+            1fr;
+
+        padding:
+            75px 50px;
+
+    }
+
+
+    .page-contact-side {
+
+        text-align:
+            left;
 
     }
 
@@ -1667,23 +1964,27 @@ body {
             30px
             80px;
 
-        text-align: center;
+        text-align:
+            center;
 
     }
 
 
     .about-text {
 
-        order: 1;
+        order:
+            1;
 
     }
 
 
     .about-photo {
 
-        order: 2;
+        order:
+            2;
 
-        min-height: 450px;
+        min-height:
+            450px;
 
     }
 
@@ -1711,6 +2012,9 @@ body {
 
         grid-template-columns:
             1fr;
+
+        grid-template-rows:
+            auto;
 
         padding:
             60px 30px 120px;
@@ -1786,6 +2090,52 @@ body {
 
 
 /* =========================================================
+   RESPONSIVE — 700px
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .page-contact {
+
+        margin:
+            80px 25px 100px;
+
+        padding:
+            55px 30px;
+
+        border-radius:
+            25px;
+
+    }
+
+
+    .page-contact h2 {
+
+        font-size:
+            clamp(55px, 15vw, 80px);
+
+    }
+
+
+    .page-contact-text {
+
+        font-size:
+            17px;
+
+    }
+
+
+    .page-contact-side {
+
+        margin-top:
+            15px;
+
+    }
+
+}
+
+
+/* =========================================================
    RESPONSIVE — 600px
    ========================================================= */
 
@@ -1830,6 +2180,9 @@ body {
 
     .bottom-grid {
 
+        grid-template-columns:
+            1fr;
+
         padding:
             50px 20px 100px;
 
@@ -1851,6 +2204,19 @@ body {
 
         gap:
             6px;
+
+    }
+
+
+    /* =====================================================
+       PDF / IMAGE VIEWERS — MOBILE
+       ===================================================== */
+
+    .resume-viewer,
+    .cv-viewer {
+
+        height:
+            500px;
 
     }
 
@@ -1939,6 +2305,45 @@ body {
     }
 
 
+    /* =====================================================
+       MOBILE JOURNEY — TAP TO OPEN / TAP AGAIN TO CLOSE
+       ===================================================== */
+
+    .journey-school:hover {
+
+        z-index:
+            5;
+
+    }
+
+
+    .journey-school:hover
+    .journey-school-image {
+
+        transform:
+            none;
+
+        border-color:
+            rgba(255,79,168,.25);
+
+        box-shadow:
+            none;
+
+    }
+
+
+    .journey-school:hover
+    .journey-school-image img {
+
+        transform:
+            none;
+
+        filter:
+            none;
+
+    }
+
+
     .journey-hover-box {
 
         width:
@@ -1949,6 +2354,99 @@ body {
 
         padding:
             28px;
+
+        top:
+            calc(100% + 25px);
+
+        opacity:
+            0;
+
+        visibility:
+            hidden;
+
+        pointer-events:
+            none;
+
+        transform:
+            translateX(-50%)
+            translateY(-15px)
+            scale(.97);
+
+    }
+
+
+    /* Hide desktop hover effect on mobile */
+
+    .journey-school:hover
+    .journey-hover-box {
+
+        opacity:
+            0;
+
+        visibility:
+            hidden;
+
+        pointer-events:
+            none;
+
+        transform:
+            translateX(-50%)
+            translateY(-15px)
+            scale(.97);
+
+    }
+
+
+    /* Show only when tapped */
+
+    .journey-school.active
+    .journey-hover-box {
+
+        opacity:
+            1;
+
+        visibility:
+            visible;
+
+        pointer-events:
+            auto;
+
+        transform:
+            translateX(-50%)
+            translateY(0)
+            scale(1);
+
+    }
+
+
+    .journey-school.active
+    .journey-school-image {
+
+        transform:
+            scale(1.08);
+
+        border-color:
+            var(--about-pink);
+
+        box-shadow:
+
+            0 0 25px
+            rgba(255,79,168,.45),
+
+            0 0 70px
+            rgba(255,79,168,.20);
+
+    }
+
+
+    .journey-school.active
+    .journey-school-image img {
+
+        transform:
+            scale(1.05);
+
+        filter:
+            brightness(.40);
 
     }
 
