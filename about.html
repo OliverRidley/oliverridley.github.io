@@ -954,48 +954,80 @@
 
 
 
-<!-- =====================================================
-     MOBILE JOURNEY CLICK TOGGLE
-     ===================================================== -->
-
 <script>
 
-document.querySelectorAll(".journey-school-image").forEach(function(image) {
+document.addEventListener("DOMContentLoaded", function () {
 
-    image.addEventListener("click", function(event) {
+    const journeySchools =
+        document.querySelectorAll(".journey-school");
 
-        event.stopPropagation();
 
-        const school = this.closest(".journey-school");
+    journeySchools.forEach(function (school) {
 
-        document.querySelectorAll(".journey-school.active").forEach(function(otherSchool) {
+        const image =
+            school.querySelector(".journey-school-image");
 
-            if (otherSchool !== school) {
+        const box =
+            school.querySelector(".journey-hover-box");
+
+
+        if (!image || !box) {
+            return;
+        }
+
+
+        /* =================================================
+           IMAGE CLICK
+           ================================================= */
+
+        image.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            event.stopPropagation();
+
+
+            const alreadyOpen =
+                school.classList.contains("active");
+
+
+            /* Close every other box */
+
+            journeySchools.forEach(function (otherSchool) {
+
                 otherSchool.classList.remove("active");
+
+            });
+
+
+            /* Open this one if it wasn't already open */
+
+            if (!alreadyOpen) {
+
+                school.classList.add("active");
+
             }
 
         });
 
-        school.classList.toggle("active");
 
-    });
+        /* =================================================
+           TEXT BOX CLICK — CLOSE
+           ================================================= */
 
-});
+        box.addEventListener("click", function (event) {
 
-
-document.addEventListener("click", function(event) {
-
-    if (!event.target.closest(".journey-school")) {
-
-        document.querySelectorAll(".journey-school.active").forEach(function(school) {
+            event.stopPropagation();
 
             school.classList.remove("active");
 
         });
 
-    }
+    });
 
 });
+
+</script>
 
 </script>
 
